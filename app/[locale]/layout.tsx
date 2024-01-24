@@ -1,6 +1,5 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import '@/styles/globals.css'
+import '@/styles/globals.css';
+import type { Metadata } from 'next';
 
 const title = `Almeida Neo's Portfolio`;
 const description = `Remind me to add a description please`;
@@ -11,11 +10,11 @@ export const metadata: Metadata = {
   openGraph: {
     locale: "en_US",
     type: "website",
-    url: "https://ninhache.fr/portfolio/",
+    url: "https://ninhache.fr/",
     images: [
       {
-        url: "https://ninhache.fr/portfolio/resources/images/Social.png",
-        secureUrl: "https://ninhache.fr/portfolio/resources/images/Social.png",
+        url: "https://ninhache.fr/resources/images/Social.png",
+        secureUrl: "https://ninhache.fr/resources/images/Social.png",
         type: "image/png",
         width: 1920,
         height: 1080,
@@ -30,8 +29,8 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "https://ninhache.fr/portfolio/resources/images/Social.png",
-        secureUrl: "https://ninhache.fr/portfolio/resources/images/Social.png",
+        url: "https://ninhache.fr/portfolio/images/Social.png",
+        secureUrl: "https://ninhache.fr/portfolio/images/Social.png",
         type: "image/png",
         width: 1920,
         height: 1080,

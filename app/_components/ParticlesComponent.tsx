@@ -3,7 +3,7 @@
 
 import styles from '@/styles/home.module.css';
 
-import { Container, ISourceOptions } from '@tsparticles/engine';
+import { ISourceOptions } from '@tsparticles/engine';
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { useEffect, useMemo, useState } from 'react';
 import { loadFull } from 'tsparticles';
@@ -78,6 +78,9 @@ export default function ParticlesComponent() {
             id="tsparticles"
             // particlesLoaded={particlesLoaded}
             className={styles.particles}
+            style={{
+                zIndex: 1
+            }}
             // url='http://localhost:3000/particles.json'
             options={options}
         />

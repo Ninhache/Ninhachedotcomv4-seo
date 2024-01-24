@@ -36,7 +36,7 @@ export default function Contact() {
 
 	return (
 		<>
-			<section id="contact" className={`section ${styles.section} ${styles.contact_section} ${proximaNovaBold.className}`}>
+			<section id="contact" className={`section ${styles.contact_section} ${proximaNovaBold.className}`}>
 				<div className={`content leaning ${styles.content} ${styles.leaning}`}>
 					<span className={`section_title ${styles.section_title}`}>How to contact me?</span>
 

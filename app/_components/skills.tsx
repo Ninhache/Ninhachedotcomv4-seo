@@ -6,7 +6,7 @@ import React, { Fragment, useState } from 'react';
 
 import { proximaNovaBold, proximaNovaSemiBold } from '@/app/fonts';
 import styles from '@/styles/skills.module.css';
-import useMobileView from '@/components/hooks/useMobileView';
+import useMobileView from '@/app/_components/hooks/useMobileView';
 
 interface SkillsComponentProps { }
 

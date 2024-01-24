@@ -7,7 +7,7 @@ import '@/styles/globals.css'
 
 import Link from 'next/link';
 import { Fragment } from 'react';
-import useMobileView from '../hooks/useMobileView';
+import useMobileView from '@/app/_components/hooks/useMobileView';
 
 interface ExperienceItemProps {
 	inverted: Boolean;
@@ -19,8 +19,6 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ inverted, experi
 	const parts = experience.date.split("<br>");
 
 	const isMobile = useMobileView();
-
-
 
 	return (
 		isMobile ? (
@@ -44,7 +42,7 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ inverted, experi
 						<p>{experience.description}</p>
 					</div>
 					<div className={`tags ${styles.tags}`}>
-						{experience.tags.map(tag => <Link className={`${styles.tag} ${ralewaySemiBold.className}`} key={tag.name} href={`${tag.url}`} target="_blank">{tag.name}</Link>)}
+						{experience.tags.map(tag => <Link className={`${ralewaySemiBold.className}`} key={tag.name} href={`${tag.url}`} target="_blank">{tag.name}</Link>)}
 					</div>
 				</div>
 			</div>
@@ -81,17 +79,13 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({ inverted, experi
 					</div>
 					<div className={`${styles.tags}`}>
 						{
-							experience.tags.map(tag => <Link className={`${styles.tag} ${ralewaySemiBold.className}`} key={tag.name} href={`${tag.url}`} target="_blank">{tag.name}</Link>)
+							experience.tags.map(tag => <Link className={`${ralewaySemiBold.className}`} key={tag.name} href={`${tag.url}`} target="_blank">{tag.name}</Link>)
 						}
 					</div>
 				</div>
 				<div className={`${styles.view}`}>
-					<a className={`${styles.website_link}`} href={`${experience.link}`} target="_blank">
-						<img className={`${styles.image}`} src={`${experience.image}`} />
-						{experience.videoUrl !== `none` &&
-							(<video className={`${styles.video}`} loop muted preload={`metadata`}>
-								<source src={`${experience.videoUrl}`} type="video/mp4" />
-							</video>)}
+					<a href={`${experience.link}`} target="_blank">
+						<img src={`${experience.image}`} />
 					</a>
 				</div>
 			</div>

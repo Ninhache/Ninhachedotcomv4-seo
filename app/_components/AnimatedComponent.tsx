@@ -1,5 +1,7 @@
+"use client";
+
 import React, { CSSProperties, useEffect, useState } from 'react';
-import { useIntersectionObserver } from '@/components/hooks/useIntersectionObserver';
+import { useIntersectionObserver } from '@/app/_components/hooks/useIntersectionObserver';
 
 interface AnimatedComponentProps {
     children: React.ReactNode;

@@ -123,8 +123,6 @@ export default function Projects() {
 	const [originalData, _] = useState<Project[]>(jsonData);
 	const [sortedData, setSortedData] = useState<Project[]>(sortFunctions[SortType.DATE](jsonData));
 
-	
-
 	const sortButtons: SortButtonData[] = [
 		{ label: 'Date', value: SortType.DATE },
 		{ label: 'School', value: SortType.SCHOOL },
@@ -146,9 +144,8 @@ export default function Projects() {
 	return (
 		<>
 			<section id="projects" className={`section ${styles.projects_section}`}>
-				<div className={`content leaning ${styles.content}`}>
+				<div className={`content leaning`}>
 					<span className={`section_title ${styles.section_title} ${proximaNovaBold.className}`}>Some of my Projects</span>
-
 					<div className={styles.sort_choices}>
 						<span className={`${styles.label} ${ralewaySemiBold.className}`}>Sort by</span>
 						{sortButtons.map((button) => (

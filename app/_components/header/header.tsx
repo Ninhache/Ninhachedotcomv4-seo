@@ -3,7 +3,7 @@
 
 import styles from '@/styles/header.module.css';
 import { useEffect, useRef, useState } from 'react';
-import AnimatedComponent from '@/components/AnimatedComponent';
+import AnimatedComponent from '@/app/_components/AnimatedComponent';
 import { ralewaySemiBold } from '@/app/fonts';
 import useMobileView from '../hooks/useMobileView';
 
@@ -80,8 +80,8 @@ export default function Header() {
 										{menuItems.map((item, index) => (
 											<HeaderItem key={item} name={item} delay={calculateDelay(index)} />
 										))}
-										<li className={`${styles.contact} `}>
-											<a className={`button ${styles.button} `} href="#contact">
+										<li>
+											<a className={`button ${styles.button}`} href="#contact">
 												<p>Contact</p>
 												<svg role='button' aria-label='open header' className={`button_arrow ${styles.button_arrow}`} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17.69 17.39">
 													<g>
@@ -119,7 +119,7 @@ export default function Header() {
 						{menuItems.map((item, index) => (
 							<HeaderItem key={item} name={item} delay={calculateDelay(index)} onClick={closeMobileMenu} />
 						))}
-						<li className={`${styles.contact} `}>
+						<li>
 							<a className={`button ${styles.button} `} href="#contact">
 								<p>Contact</p>
 								<svg className={`button_arrow ${styles.button_arrow}`} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17.69 17.39">
@@ -140,15 +140,11 @@ export default function Header() {
 	);
 }
 
-
-// <HeaderItem key={item} name={item} delay={calculateDelay(index)} onClick={handleClickClose} />
-
 interface HeaderItemProps {
 	name: string;
 	delay: number;
 	onClick?: () => void;
 }
-
 
 const HeaderItem: React.FC<HeaderItemProps> = ({ name, delay, onClick }) => {
 	const lowerName = name.toLowerCase();

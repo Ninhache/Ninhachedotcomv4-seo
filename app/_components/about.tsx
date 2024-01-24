@@ -6,6 +6,7 @@ import styles from '@/styles/about.module.css'
 import { calibreRegular, proximaNovaBold, ralewaySemiBold } from '@/app/fonts'
 import { useEffect, useState } from "react";
 import { isInViewport, sleep } from "@/utils";
+import Link from "next/link";
 
 export default function About() {
 
@@ -58,9 +59,17 @@ export default function About() {
 								You may want more informations about me .. ?
 							</p>
 
-							<a className={`${ralewaySemiBold.className} ${styles.download_resume}`} href="/Resume" target="_blank">
+							<Link 
+								className={`${ralewaySemiBold.className} ${styles.download_resume}`}
+								href="/resume"
+								target="_blank"
+							>
 								<span>Open my resume</span>
 								<img src="/svg/OpenLink.svg" alt="Open my resume"/>
+							</Link>
+
+							<a >
+								
 							</a>
 						</div>
 
