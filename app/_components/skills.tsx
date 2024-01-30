@@ -4,20 +4,25 @@ import { Skill, SkillCategory } from '@/jsons/jsonUtils';
 import rawData from '@/jsons/skills.json';
 import React, { Fragment, useState } from 'react';
 
+import useMobileView from '@/app/_hooks/useMobileView';
 import { proximaNovaBold, proximaNovaSemiBold } from '@/app/fonts';
+import { Locale } from '@/config';
 import styles from '@/styles/skills.module.css';
-import useMobileView from '@/components/hooks/useMobileView';
+import { useLocale, useTranslations } from 'next-intl';
+import Image from 'next/image';
+import Link from 'next/link';
 
 interface SkillsComponentProps { }
 
 const SkillsComponent: React.FC<SkillsComponentProps> = () => {
 
 	const isMobile = useMobileView();
+	const t = useTranslations('skills');
 
 	return (
-		<section id={`skills`} className={`section ${styles.skills_section}`}>
+		<section id={t('anchor')} className={`section ${styles.skills_section}`}>
 			<div className={`content leaning`}>
-				<span className={`section_title ${styles.section_title} ${proximaNovaBold.className}`}>What are my Skills?</span>
+				<span className={`section_title ${styles.section_title} ${proximaNovaBold.className}`}>{t("title")}</span>
 				<div className={styles.skills_content}>
 					<div className={`${styles.box}`}>
 						{!isMobile ? <WideScreenView data={rawData} /> : <NarrowScreenView data={rawData} />}
@@ -34,32 +39,31 @@ interface WideScreenViewProps {
 
 const WideScreenView: React.FC<WideScreenViewProps> = ({ data }) => {
 
-	const [selectedCategory, setSelectedCategory] = useState(rawData[0].name);
-
+	const locale = useLocale() as Locale;
+	const [selectedCategory, setSelectedCategory] = useState(data[0].translations[locale].name);
 
 	return (
 		<>
 			<div className={`${styles.menu}`}>
 				{data.map((category, index) => (
-					<SkillCategoryView key={index} category={category} onClick={() => setSelectedCategory(category.name)} selectioned={selectedCategory === category.name} />
+					<SkillCategoryView key={index} name={category.translations[locale].name} onClick={() => setSelectedCategory(category.translations[locale].name)} selectioned={selectedCategory === category.translations[locale].name} />
 				))}
 			</div>
 			<div className={`${styles.box_content}`}>
 				{data.map((category, index) => (
-					<SkillsList key={index} skills={category.skills} isVisible={category.name === selectedCategory} />
+					<SkillsList key={index} skills={category.skills} isVisible={category.translations[locale].name === selectedCategory} />
 				))}
 			</div>
 		</>)
 }
 
 interface SkillCategoryProps {
-	category: SkillCategory;
+	name: string;
 	selectioned: Boolean;
 	onClick: () => void;
 }
 
-
-const SkillCategoryView: React.FC<SkillCategoryProps> = ({ category, selectioned, onClick }) => {
+const SkillCategoryView: React.FC<SkillCategoryProps> = ({ name, selectioned, onClick }) => {
 
 	const style = {
 		'backgroundColor': selectioned ? 'rgb(255, 255, 255)' : 'unset',
@@ -71,23 +75,24 @@ const SkillCategoryView: React.FC<SkillCategoryProps> = ({ category, selectioned
 			className={`${styles.category} ${proximaNovaBold.className}`}
 			onClick={onClick}
 			style={style}
-		>{category.name}</div>
+		>{name}</div>
 	)
 };
-
 
 interface NarrowScreenViewProps {
 	data: SkillCategory[];
 }
 
 const NarrowScreenView: React.FC<NarrowScreenViewProps> = ({ data }) => {
+
+	const locale = useLocale() as Locale;
 	return (
 		<>
 			{
 				data.map((category, index) => (
 					<Fragment key={index}>
 						<div className={`${styles.category_title} ${proximaNovaBold.className}`}>
-							{category.name}
+							{category.translations[locale].name}
 						</div>
 						<div className={`${styles.box_content}`}>
 							<SkillsList skills={category.skills} isVisible={true} />
@@ -105,7 +110,6 @@ interface SkillsListProps {
 	onClick?: () => void;
 }
 
-
 const SkillsList: React.FC<SkillsListProps> = ({ skills, isVisible }) => {
 
 	return (
@@ -113,10 +117,10 @@ const SkillsList: React.FC<SkillsListProps> = ({ skills, isVisible }) => {
 			style={{ display: isVisible ? 'grid' : 'none' }}
 		>
 			{skills.map((skill, index) => (
-				<a key={index} style={{ textDecoration: 'none' }} className={`${styles.skill} ${proximaNovaSemiBold.className}`} href={skill.link} target="_blank" rel="noopener noreferrer">
-					<img src={skill.logo} alt={skill.name} />
+				<Link key={index} style={{ textDecoration: 'none' }} className={`${styles.skill} ${proximaNovaSemiBold.className}`} href={skill.link} target="_blank" rel="noopener noreferrer">
+					<Image src={skill.logo} alt={`Icon of ${skill.name}`} width={83} height={83}/>
 					<span>{skill.name}</span>
-				</a>
+				</Link>
 			))}
 		</div>)
 };
